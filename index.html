@@ -1,0 +1,937 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TechZone | Tecnología que se siente</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+html{font-size:80%}
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Inter',sans-serif}
+body{
+  background:linear-gradient(rgba(10,15,30,.92), rgba(10,15,30,.95)),
+  url("https://images.unsplash.com/photo-1518770660439-4636190af475?auto=format&fit=crop&w=1600&q=80");
+  background-size:cover;
+  background-attachment:fixed;
+  color:#e2e8f0;
+}
+
+header{
+  background:linear-gradient(90deg, rgba(11,18,32,.95), rgba(15,23,42,.95));
+  padding:18px 0;
+  box-shadow:0 6px 25px rgba(0,0,0,.6);
+  position:sticky;
+  top:0;
+  z-index:100;
+  backdrop-filter:blur(10px);
+  border-bottom:1px solid rgba(37,99,235,.25);
+}
+
+.nav{
+  max-width:1300px;margin:auto;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:0 30px;
+}
+.logo{font-size:36px;font-weight:800;color:#fff}
+
+/* MENU */
+.menu{display:flex;gap:22px;align-items:center}
+.menu a{
+  color:#cbd5e1;text-decoration:none;font-weight:600;
+  font-size:1rem;transition:.3s;
+}
+.menu a:hover{color:#2563eb}
+.cart-icon{
+  background:linear-gradient(90deg,#2563eb,#1e40af);
+  padding:8px 16px;
+  border-radius:20px;
+  color:#fff;
+  box-shadow:0 0 10px rgba(37,99,235,.6);
+}
+
+
+/* MEGA MENU */
+.cat-dropdown{position:relative}
+.mega-menu{
+  position:absolute;
+  top:35px;
+  left:0;
+  background:#0f172a;
+  border-radius:10px;
+  padding:15px;
+  display:none;
+  grid-template-columns:repeat(2,160px);
+  gap:10px;
+  box-shadow:0 10px 25px rgba(0,0,0,.5);
+  z-index:200;
+}
+.mega-menu div{
+  padding:8px;border-radius:6px;cursor:pointer;
+  background:rgba(255,255,255,.05);transition:.2s;
+}
+.mega-menu div:hover{background:#2563eb}
+
+/* CATEGORÍAS BARRA */
+.categorias{
+  background:#111827;
+  padding:10px 0;
+  border-top:1px solid rgba(255,255,255,.05);
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.cat-list{
+  max-width:1300px;margin:auto;
+  display:flex;gap:18px;flex-wrap:wrap;
+  justify-content:center;
+}
+.cat-list span{
+  font-size:.85rem;
+  background:rgba(255,255,255,.05);
+  padding:6px 14px;border-radius:20px;
+}
+
+/* SLIDER */
+.slider{height:380px;position:relative;overflow:hidden;}
+.slide{
+  position:absolute;width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;color:white;
+  background-size:cover;background-position:center;
+  opacity:0;transition:opacity 1.2s ease-in-out;
+}
+.slide::before{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:linear-gradient(rgba(0,0,0,.45), rgba(0,0,0,.65));
+  backdrop-filter:blur(2px);
+}
+.slide > div{
+  position:relative;
+  z-index:2;
+  animation:fadeUp 1s ease;
+}
+@keyframes fadeUp{
+  from{opacity:0; transform:translateY(25px);}
+  to{opacity:1; transform:translateY(0);}
+}
+.slide{
+  animation:zoomBg 8s ease-in-out infinite alternate;
+}
+
+@keyframes zoomBg{
+  from{background-size:100%;}
+  to{background-size:110%;}
+}
+
+
+.slide.active{opacity:1}
+
+/* SECCIONES */
+.section{max-width:1200px;margin:70px auto;padding:0 20px}
+.section h2{margin-bottom:25px;font-size:1.8rem}
+
+/* PRODUCTOS */
+.products{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.product{
+  background:rgba(255,255,255,.05);
+  border-radius:14px;padding:14px;text-align:center;
+  border:1px solid rgba(255,255,255,.08);
+  transition:.3s;
+}
+.product:hover{transform:translateY(-4px)}
+.product img{width:100%;height:150px;object-fit:cover;border-radius:10px;margin-bottom:10px}
+.ficha{font-size:.8rem;background:rgba(255,255,255,.06);padding:6px;margin:6px 0;border-left:3px solid #00c853;text-align:left}
+button{
+  width:100%;
+  padding:9px;
+  border:none;
+  border-radius:8px;
+  font-weight:600;
+  cursor:pointer;
+  margin-top:4px;
+}
+
+.add{background:#2563eb;color:white}
+.consultar{background:#25D366;color:white}
+
+/* CARRITO */
+.cart-box{
+  position:fixed;right:15px;top:90px;width:260px;
+  background:#0f172a;border-radius:12px;padding:14px;display:none;
+}
+
+/* WHATSAPP */
+.whatsapp-float{
+  position:fixed;bottom:18px;right:18px;
+  background:#25D366;padding:12px;border-radius:50px;
+  text-decoration:none;color:white;font-weight:600;
+}
+.quick-cats{
+  background:#0f172a;
+  padding:10px 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  flex-wrap:wrap;
+  gap:8px;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+
+.quick-cats button{
+  background:#1e293b;
+  border:1px solid rgba(255,255,255,.08);
+  color:#cbd5e1;
+  padding:5px 12px;
+  border-radius:18px;
+  font-size:.72rem;
+  font-weight:600;
+  cursor:pointer;
+  transition:.2s;
+  width:auto;              /* 👈 evita que se estiren */
+  white-space:nowrap;      /* 👈 que no bajen de línea */
+}
+
+.quick-cats button:hover{
+  background:#2563eb;
+  color:#fff;
+  transform:translateY(-2px);
+  box-shadow:0 0 10px rgba(37,99,235,.5);
+}
+
+
+.quick-cats button{
+  background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.08);
+  color:#e2e8f0;
+  padding:8px 16px;
+  border-radius:25px;
+  font-size:.85rem;
+  cursor:pointer;
+  transition:.25s;
+}
+
+.quick-cats button:hover{
+  background:#2563eb;
+  transform:translateY(-2px);
+}
+
+footer{
+background:rgba(0,0,0,0.6);
+padding:60px 20px;margin-top:80px
+}
+
+
+.footer-grid{
+max-width:1200px;margin:auto;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:30px
+}
+/* ===== FLECHAS SLIDER (NUEVO) ===== */
+.slider-arrow{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:46px;height:46px;
+  display:flex;align-items:center;justify-content:center;
+  background:rgba(15,23,42,.55);
+  border:1px solid rgba(255,255,255,.15);
+  color:#fff;
+  font-size:22px;
+  border-radius:50%;
+  cursor:pointer;
+  z-index:5;
+  transition:.3s;
+  backdrop-filter:blur(6px);
+  box-shadow:0 0 15px rgba(0,0,0,.5);
+}
+
+.slider-arrow:hover{
+  background:#2563eb;
+  transform:translateY(-50%) scale(1.12);
+  box-shadow:0 0 20px rgba(37,99,235,.6);
+}
+
+.slider-arrow.left{ left:15px; }
+.slider-arrow.right{ right:15px; }
+
+/* ===== DOTS SLIDER ===== */
+.slider-dots{
+  position:absolute;
+  bottom:15px;
+  width:100%;
+  display:flex;
+  justify-content:center;
+  gap:8px;
+  z-index:6;
+}
+
+.slider-dots span{
+  width:10px;height:10px;
+  border-radius:50%;
+  background:rgba(255,255,255,.4);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.slider-dots span.active{
+  background:#2563eb;
+  transform:scale(1.2);
+}
+/* ===== LOGO NUEVO ===== */
+.logo{
+  display:flex;
+  align-items:center;
+  gap:10px;
+}
+
+.logo-img{
+  height:38px;
+  filter:drop-shadow(0 0 8px rgba(37,99,235,.6));
+}
+
+.logo-text{
+  font-size:28px;
+  font-weight:800;
+  letter-spacing:1px;
+  background:linear-gradient(90deg,#ffffff,#60a5fa);
+  background-clip:text;
+  -webkit-background-clip:text;
+  color:transparent;
+}
+
+.menu a{
+  position:relative;
+}
+
+.menu a::after{
+  content:"";
+  position:absolute;
+  left:0;
+  bottom:-6px;
+  width:0;
+  height:2px;
+  background:#2563eb;
+  transition:.3s;
+}
+
+.menu a:hover::after{
+  width:100%;
+}
+.trust-bar{
+  background:#0b1220;
+  padding:10px;
+  text-align:center;
+  font-size:.8rem;
+  color:#cbd5e1;
+  border-bottom:1px solid rgba(255,255,255,.05);
+}
+.price{font-size:1.1rem;font-weight:700;margin:6px 0;color:#fff;}
+.stock{font-size:.75rem;color:#22c55e;margin-bottom:6px;}
+ .modal{
+  display:none;
+  position:fixed;
+  z-index:9999;
+  left:0; top:0;
+  width:100%; height:100%;
+  background:rgba(0,0,0,.85);
+  backdrop-filter:blur(6px);
+}
+
+.modal-content{
+  background:#111827;
+  margin:5% auto;
+  padding:20px;
+  width:80%;
+  max-width:1000px;
+  border-radius:12px;
+  position:relative;
+  box-shadow:0 0 40px rgba(0,0,0,.6);
+}
+
+.close{
+  position:absolute;
+  right:15px;
+  top:10px;
+  font-size:28px;
+  cursor:pointer;
+}
+
+.modal-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:25px;
+}
+
+.modal-img img{
+  width:100%;
+  border-radius:10px;
+}
+
+.modal-info h2{
+  margin-bottom:10px;
+}
+
+.modal-specs{
+  list-style:none;
+  padding:0;
+  font-size:.9rem;
+  color:#cbd5e1;
+}
+
+.modal-specs li{
+  margin-bottom:5px;
+}
+
+.modal-price{
+  font-size:1.4rem;
+  font-weight:700;
+  margin:12px 0;
+}
+
+@media(max-width:768px){
+  .modal-grid{grid-template-columns:1fr;}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="nav">
+    <div class="logo">
+   <img src="./img/logo-valtrix.webp" class="logo-img" alt="Valtrix Logo">
+
+
+   <span class="logo-text">Valtrix</span>
+  </div>
+
+
+    <div class="menu">
+      <a href="#">Inicio</a>
+
+      <div class="cat-dropdown">
+        <a href="javascript:void(0)" onclick="toggleMegaMenu()">Categorías ▾</a>
+        <div class="mega-menu" id="megaMenu">
+          <div onclick="filtrar('all')">🔄 Ver todo</div>
+          <div onclick="filtrar('Audio')">🎧 Audio</div>
+          <div onclick="filtrar('TV')">📺 TV & Video</div>
+          <div onclick="filtrar('Gaming')">🎮 Gaming</div>
+          <div onclick="filtrar('Tecnologia')">💻 Tecnología</div>
+          <div onclick="filtrar('Hogar')">🏠 Electro Hogar</div>
+        </div>
+      </div>
+
+      <a href="#">Ofertas</a>
+      <a href="#">Más vendidos</a>
+      <a href="#" onclick="toggleCart()">🛒 <span id="cart-count">0</span></a>
+    </div>
+  </div>
+</header>
+<div class="trust-bar">
+  🔒 Compra protegida &nbsp; | &nbsp; 🚚 Envíos a todo el país &nbsp; | &nbsp; 🛠 Garantía oficial
+</div>
+
+<!-- BOTONES DE CATEGORÍAS RÁPIDAS -->
+<div class="quick-cats">
+  <button onclick="filtrarCategoria('all')">Todos</button>
+  <button onclick="filtrarCategoria('Tecnología')">Tecnología</button>
+  <button onclick="filtrarCategoria('Hogar')">Electro y Hogar</button>
+  <button onclick="filtrarCategoria('Audio')">Audio</button>
+  <button onclick="filtrarCategoria('Gaming')">Gaming</button>
+  <button onclick="filtrarCategoria('Wearables')">Wearables</button>
+  <button onclick="filtrarCategoria('TV')">TV & Video</button>
+  <button onclick="filtrarCategoria('Herramientas')">Herramientas</button>
+  <button onclick="filtrarCategoria('Salud')">Salud & Belleza</button>
+</div>
+
+<!-- SLIDER ORIGINAL -->
+<div class="slider">
+
+  <div class="slide active" style="background-image:url('https://images.unsplash.com/photo-1517336714731-489689fd1ca8')">
+    <div>
+      <h1>🔥 Mega Ofertas TechZone</h1>
+      <p>Hasta 40% OFF en tecnología</p>
+      <button onclick="filtrar('Tecnologia')">Ver ofertas</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1580894894513-f9e068e8b4a4')">
+    <div>
+      <h1>⭐ Productos Más Vendidos</h1>
+      <p>Lo que todos están comprando</p>
+      <button onclick="filtrar('Gaming')">Ver top ventas</button>
+    </div>
+  </div>
+
+  <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1587202372775-e229f172b9d7')">
+    <div>
+      <h1>🎧 Audio Premium</h1>
+      <p>Sentí cada detalle</p>
+      <button onclick="filtrar('Audio')">Explorar</button>
+    </div>
+  </div>
+<!-- FLECHAS SLIDER (NUEVO) -->
+<div class="slider-arrow left" onclick="slideManual(-1)">❮</div>
+<div class="slider-arrow right" onclick="slideManual(1)">❯</div>
+<!-- INDICADORES SLIDER (NUEVO) -->
+<div class="slider-dots" id="sliderDots"></div>
+
+
+</div>
+
+<section class="section">
+<h2>🛍 Catálogo</h2>
+<div class="products" id="catalogo"></div>
+</section>
+
+<div class="cart-box" id="cartBox">
+<h3>Carrito</h3>
+<div id="cart-items"></div>
+</div>
+
+<a href="https://wa.me/5491123456789" class="whatsapp-float">💬 WhatsApp</a>
+
+<footer>
+  <div class="footer-grid">
+    <div>
+      <h3>Valtrix</h3>
+      <p>Tecnología de alto rendimiento para usuarios exigentes.</p>
+    </div>
+
+    <div>
+      <h3>Atención al cliente</h3>
+      <p>Soporte: soporte@valtrix.com</p>
+      <p>Ventas: ventas@valtrix.com</p>
+      <p>WhatsApp: +54 9 11 2345-6789</p>
+    </div>
+
+    <div>
+      <h3>Información legal</h3>
+      <p>Términos y condiciones</p>
+      <p>Política de privacidad</p>
+      <p>Cambios y devoluciones</p>
+    </div>
+  </div>
+</footer>
+
+<!-- ===== MODAL PRODUCTO ===== -->
+
+
+<div id="productModal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="cerrarModal()">&times;</span>
+
+    <div class="modal-grid">
+      <div class="modal-img">
+        <img id="modalImg">
+      </div>
+
+      <div class="modal-info">
+        <h2 id="modalTitle"></h2>
+        <p id="modalDesc"></p>
+
+        <ul class="modal-specs" id="modalSpecs"></ul>
+
+        <div class="modal-price">$ 199.990</div>
+
+        <button class="add" onclick="agregarCarrito(productoActual)">
+          Agregar al carrito
+        </button>
+
+        <button onclick="comprarAhora()" 
+          style="margin-top:8px;background:#25D366;color:white;border:none;border-radius:8px;padding:10px;font-weight:600;cursor:pointer;width:100%;">
+          Comprar ahora
+        </button>
+
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  let carrito = [];
+
+
+  let productoActual = null;
+
+let slides=document.querySelectorAll(".slide"),i=0;
+
+/* ===============================
+   SLIDER PRO CONTROL TOTAL
+=================================*/
+
+let autoSlideInterval;
+const dotsContainer=document.getElementById("sliderDots");
+
+function goToSlide(index){
+  slides[i].classList.remove("active");
+  i=index;
+  slides[i].classList.add("active");
+  updateDots();
+}
+
+function nextSlide(){ goToSlide((i+1)%slides.length); }
+function prevSlide(){ goToSlide((i-1+slides.length)%slides.length); }
+
+function startAutoSlide(){ autoSlideInterval=setInterval(nextSlide,4000); }
+function stopAutoSlide(){ clearInterval(autoSlideInterval); }
+
+function slideManual(dir){
+  stopAutoSlide();
+  if(dir===1){ nextSlide(); }
+  else{ prevSlide(); }
+  setTimeout(startAutoSlide,6000);
+}
+
+slides.forEach((_,index)=>{
+  let dot=document.createElement("span");
+  dot.onclick=()=>{
+    stopAutoSlide();
+    goToSlide(index);
+    setTimeout(startAutoSlide,6000);
+  };
+  dotsContainer.appendChild(dot);
+});
+
+function updateDots(){
+  let dots=dotsContainer.querySelectorAll("span");
+  dots.forEach(d=>d.classList.remove("active"));
+  if(dots[i]) dots[i].classList.add("active");
+}
+
+updateDots();
+startAutoSlide();
+
+
+
+/* PRODUCTOS CON CATEGORÍAS */
+const productos=[
+
+/* AUDIO */
+{nombre:"Auriculares Pro",cat:"Audio",desc:"ANC · 40h batería",img:"https://images.unsplash.com/photo-1518441902118-7f1c6f4aa8b3",
+specs:["Cancelación de ruido activa (ANC)","Batería hasta 40 horas","Bluetooth 5.2","Micrófono HD","Carga rápida USB-C","Modo manos libres","Garantía 12 meses"]},
+
+{nombre:"Parlante Bass X",cat:"Audio",desc:"30W Potencia",img:"https://images.unsplash.com/photo-1585386959984-a41552262f6a",
+specs:["Potencia 30W RMS","Graves reforzados","Bluetooth 5.0","Batería recargable","Resistente a salpicaduras","Entrada AUX y USB"]},
+
+{nombre:"Soundbar Pro",cat:"Audio",desc:"Dolby Atmos",img:"https://images.unsplash.com/photo-1570813099059-8b4c6b3d5b23",
+specs:["Tecnología Dolby Atmos","Subwoofer incluido","Conexión HDMI ARC","Bluetooth integrado","Sonido envolvente 3D"]},
+
+{nombre:"Auriculares Gamer RGB",cat:"Audio",desc:"7.1 Surround",img:"https://images.unsplash.com/photo-1618366712010-f4ae9c647dcb",
+specs:["Sonido 7.1 Surround","Iluminación RGB","Micrófono flexible","Almohadillas ergonómicas","Compatible PC y consolas"]},
+
+{nombre:"Micrófono Stream",cat:"Audio",desc:"Condensador USB",img:"https://images.unsplash.com/photo-1580894908361-967195033215",
+specs:["Micrófono condensador","Conexión USB Plug & Play","Filtro anti-pop","Alta sensibilidad","Ideal para streaming y podcast"]},
+
+/* TV */
+{nombre:"Smart TV 55",cat:"TV",desc:"4K HDR",img:"https://images.unsplash.com/photo-1593784991095-a205069470b6",
+specs:["Pantalla 55” 4K UHD","HDR10","Smart TV con apps","WiFi integrado","3 HDMI + 2 USB","Control por voz"]},
+
+{nombre:"Smart TV 65 OLED",cat:"TV",desc:"Ultra HD",img:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db",
+specs:["Panel OLED 65”","Resolución Ultra HD 4K","Colores y negros puros","Sistema Smart TV","Dolby Vision"]},
+
+{nombre:"Android TV Box",cat:"TV",desc:"Streaming 4K",img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",
+specs:["Android TV 4K","WiFi dual band","Compatible Netflix y YouTube","Control remoto por voz","Bluetooth"]},
+
+{nombre:"Proyector HD",cat:"TV",desc:"120 pulgadas",img:"https://images.unsplash.com/photo-1580894894513-f9e068e8b4a4",
+specs:["Proyección hasta 120”","Resolución HD","Entradas HDMI y USB","Altavoz integrado","Modo cine"]},
+
+{nombre:"Soporte TV Pro",cat:"TV",desc:"Inclinable",img:"https://images.unsplash.com/photo-1611605698323-b1e99cfd37ea",
+specs:["Soporte metálico reforzado","Compatible 32” a 70”","Inclinable y ajustable","Fácil instalación"]},
+
+/* GAMING */
+{nombre:"Mouse Gamer",cat:"Gaming",desc:"16000 DPI",img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",
+specs:["Sensor 16000 DPI","Iluminación RGB","Botones programables","Cable trenzado"]},
+
+{nombre:"Teclado Mecánico",cat:"Gaming",desc:"Switch Blue",img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+specs:["Switch Blue mecánico","Retroiluminación LED","Anti-ghosting","Estructura metálica"]},
+
+{nombre:"Silla Gamer",cat:"Gaming",desc:"Ergonómica",img:"https://images.unsplash.com/photo-1616628182506-3e2c8b3f4eb3",
+specs:["Diseño ergonómico","Apoyabrazos ajustables","Reclinable","Material respirable"]},
+
+{nombre:"Monitor 144Hz",cat:"Gaming",desc:"1ms Response",img:"https://images.unsplash.com/photo-1587202372775-e229f172b9d7",
+specs:["Frecuencia 144Hz","Tiempo respuesta 1ms","Panel Full HD","HDMI y DisplayPort"]},
+
+{nombre:"Joystick Pro",cat:"Gaming",desc:"Bluetooth",img:"https://images.unsplash.com/photo-1606813907291-d86efa9b94db",
+specs:["Conexión Bluetooth","Batería recargable","Compatible PC y Android","Vibración dual"]},
+
+/* TECNOLOGIA */
+{nombre:"Notebook Pro",cat:"Tecnologia",desc:"16GB RAM SSD",img:"https://images.unsplash.com/photo-1517336714731-489689fd1ca8",
+specs:["16GB RAM","SSD de alto rendimiento","Pantalla Full HD","WiFi + Bluetooth","Batería larga duración"]},
+
+{nombre:"Tablet X",cat:"Tecnologia",desc:"10.5 pulgadas",img:"https://images.unsplash.com/photo-1580894894513-f9e068e8b4a4",
+specs:["Pantalla 10.5”","Procesador octa-core","WiFi","Batería prolongada"]},
+
+{nombre:"Smartphone Ultra",cat:"Tecnologia",desc:"128GB 5G",img:"https://images.unsplash.com/photo-1510552776732-7199b0a0f0a5",
+specs:["128GB almacenamiento","Conectividad 5G","Pantalla AMOLED","Cámara múltiple"]},
+
+{nombre:"Smartwatch Fit",cat:"Tecnologia",desc:"Salud y deporte",img:"https://images.unsplash.com/photo-1516574187841-cb9cc2ca948b",
+specs:["Monitoreo cardíaco","Modo deporte","Resistente al agua","Notificaciones inteligentes"]},
+
+{nombre:"Router WiFi 6",cat:"Tecnologia",desc:"Alta velocidad",img:"https://images.unsplash.com/photo-1603791440384-56cd371ee9a7",
+specs:["WiFi 6","Cobertura amplia","Puertos Gigabit","Seguridad WPA3"]},
+
+/* HOGAR */
+{nombre:"Licuadora X",cat:"Hogar",desc:"800W acero",img:"https://images.unsplash.com/photo-1586201375761-83865001e31b",
+specs:["Potencia 800W","Cuchillas acero inoxidable","Vaso de vidrio","Múltiples velocidades"]},
+
+{nombre:"Cafetera Pro",cat:"Hogar",desc:"Espresso automática",img:"https://images.unsplash.com/photo-1509042239860-f550ce710b93",
+specs:["Sistema espresso","Espumador de leche","Depósito grande","Apagado automático"]},
+
+{nombre:"Aspiradora Smart",cat:"Hogar",desc:"Robot automática",img:"https://images.unsplash.com/photo-1581579188871-45ea61f2a41f",
+specs:["Robot inteligente","Sensores anti-caída","Programable","Batería recargable"]},
+
+{nombre:"Freidora Aire",cat:"Hogar",desc:"Sin aceite",img:"https://images.unsplash.com/photo-1600891964599-f61ba0e24092",
+specs:["Tecnología aire caliente","Cocción sin aceite","Panel digital","Fácil limpieza"]},
+
+{nombre:"Horno Eléctrico",cat:"Hogar",desc:"45L capacidad",img:"https://images.unsplash.com/photo-1615874959474-d609969a20ed",
+specs:["Capacidad 45L","Control de temperatura","Temporizador","Resistencia superior e inferior"]}
+
+];
+
+
+
+function cargarCatalogo(cat="all"){
+  let cont=document.getElementById("catalogo");
+  cont.innerHTML="";
+
+  productos
+    .filter(p=>cat==="all"||p.cat===cat)
+      .forEach((p,i)=>{   // 👈 ahora usamos índice
+      cont.innerHTML+=`
+      <div class="product" onclick="abrirProducto('${p.nombre}')">
+        <img src="${p.img}?auto=format&fit=crop&w=500&q=80">
+        <h3>${p.nombre}</h3>
+        <div class="ficha">${p.desc}</div>
+        <button 
+  onclick="event.stopPropagation(); comprarDirecto('${p.nombre}')"
+  style="
+    background:#25D366;
+    color:white;
+    border:none;
+    border-radius:8px;
+    padding:8px;
+    font-weight:600;
+    cursor:pointer;
+    margin-top:6px;
+    width:100%;
+  ">
+  Comprar ahora
+</button>
+
+        <button class="add" onclick="agregarDesdeModal()">Agregar al carrito</button>
+      </div>`;
+  });
+}
+
+cargarCatalogo();
+
+/* MENU */
+function toggleMegaMenu(){
+  let m=document.getElementById("megaMenu");
+  m.style.display=m.style.display==="grid"?"none":"grid";
+}
+function filtrar(cat){
+  document.getElementById("megaMenu").style.display="none";
+  cargarCatalogo(cat);
+}
+function filtrarCategoria(cat){
+  filtrar(cat);
+  window.scrollTo({
+    top:document.querySelector(".section").offsetTop-80,
+    behavior:"smooth"
+  });
+}
+function consultar(nombre){
+  const mensaje = encodeURIComponent("Hola, quiero consultar por: " + nombre);
+  window.open(`https://wa.me/5491123456789?text=${mensaje}`, "_blank");
+}
+
+
+/* CARRITO */
+function agregarCarrito(nombre){
+  const item = carrito.find(p => p.nombre === nombre);
+
+  if(item){
+    item.cantidad++;
+  } else {
+    carrito.push({nombre:nombre, cantidad:1});
+  }
+
+  actualizarCarritoUI();
+}
+function cambiarCantidad(nombre, delta){
+  const item = carrito.find(p => p.nombre === nombre);
+  if(!item) return;
+
+  item.cantidad += delta;
+
+  if(item.cantidad <= 0){
+    carrito = carrito.filter(p => p.nombre !== nombre);
+  }
+
+  actualizarCarritoUI();
+}
+function quitarDelCarrito(nombre){
+  carrito = carrito.filter(p => p.nombre !== nombre);
+  actualizarCarritoUI();
+}
+function actualizarCarritoUI(){
+  const cont = document.getElementById("cart-items");
+  const contador = document.getElementById("cart-count");
+
+  cont.innerHTML = "";
+let totalItems = 0;
+
+carrito.forEach(p=>{
+  totalItems += p.cantidad;
+
+  cont.innerHTML += `
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;padding-bottom:8px;border-bottom:1px solid rgba(255,255,255,.06);font-size:.9rem">
+      
+      <span style="flex:1;color:#e5e7eb">${p.nombre}</span>
+
+      <div style="display:flex;align-items:center;gap:10px">
+
+        <button onclick="cambiarCantidad('${p.nombre}',-1)" 
+        style="
+          font-size:20px;
+          border:none;
+          background:none;
+          color:#cbd5e1;
+          cursor:pointer;
+          padding:2px 6px;
+          transition:.2s;
+        "
+        onmouseover="this.style.color='#ffffff'; this.style.transform='scale(1.2)'"
+        onmouseout="this.style.color='#cbd5e1'; this.style.transform='scale(1)'"
+        >−</button>
+
+        <span style="min-width:20px;text-align:center;font-size:.95rem;color:white">
+          ${p.cantidad}
+        </span>
+
+        <button onclick="cambiarCantidad('${p.nombre}',1)" 
+        style="
+          font-size:20px;
+          border:none;
+          background:none;
+          color:#cbd5e1;
+          cursor:pointer;
+          padding:2px 6px;
+          transition:.2s;
+        "
+        onmouseover="this.style.color='#ffffff'; this.style.transform='scale(1.2)'"
+        onmouseout="this.style.color='#cbd5e1'; this.style.transform='scale(1)'"
+        >+</button>
+
+      </div>
+
+      <button onclick="quitarDelCarrito('${p.nombre}')" 
+      style="
+        margin-left:10px;
+        font-size:18px;
+        border:none;
+        background:none;
+        color:#f87171;
+        cursor:pointer;
+        transition:.2s;
+      "
+      onmouseover="this.style.color='#ef4444'; this.style.transform='scale(1.2)'"
+      onmouseout="this.style.color='#f87171'; this.style.transform='scale(1)'"
+      >✕</button>
+
+    </div>
+  `;
+});
+
+if(carrito.length > 0){
+  cont.innerHTML += `
+    <button onclick="comprarPorWhatsApp()" 
+      style="
+        margin-top:14px;
+        width:100%;
+        padding:10px;
+        border-radius:8px;
+        border:1px solid rgba(255,255,255,.1);
+        background:rgba(37,211,102,.12);
+        color:#25D366;
+        font-weight:600;
+        cursor:pointer;
+        transition:.2s;
+      "
+      onmouseover="this.style.background='#25D366'; this.style.color='#fff'"
+      onmouseout="this.style.background='rgba(37,211,102,.12)'; this.style.color='#25D366'"
+    >
+      Finalizar pedido por WhatsApp
+    </button>
+  `;
+}
+
+
+  contador.innerText = totalItems;
+}
+function toggleCart(){
+  const box = document.getElementById("cartBox");
+  box.style.display = box.style.display === "block" ? "none" : "block";
+}
+function abrirProducto(nombre){
+
+  const p = productos.find(prod => prod.nombre === nombre);
+  if(!p) return;
+
+  productoActual = p.nombre;
+
+  document.getElementById("modalImg").src = p.img;
+  document.getElementById("modalTitle").innerText = p.nombre;
+  document.getElementById("modalDesc").innerText = p.desc;
+
+  let lista="";
+  if(p.specs){
+    p.specs.forEach(s=> lista+=`<li>✔ ${s}</li>`);
+  }
+  document.getElementById("modalSpecs").innerHTML = lista;
+
+  document.getElementById("productModal").style.display="block";
+}
+
+function cerrarModal(){
+  document.getElementById("productModal").style.display = "none";
+}
+function comprarPorWhatsApp(){
+  let mensaje = "Hola! Quiero comprar:%0A";
+
+  carrito.forEach(p=>{
+    mensaje += `• ${p.nombre} x${p.cantidad}%0A`;
+  });
+
+  window.open(`https://wa.me/5491123456789?text=${mensaje}`, "_blank");
+}
+
+function comprarAhora(){
+  if(!productoActual) return;
+
+  const mensaje = encodeURIComponent(
+    "Hola! Quiero comprar este producto ahora: " + productoActual
+  );
+
+  window.open(`https://wa.me/5491123456789?text=${mensaje}`, "_blank");
+}
+function comprarDirecto(nombre){
+  const mensaje = encodeURIComponent("Hola! Quiero comprar ahora: " + nombre);
+  window.open(`https://wa.me/5491123456789?text=${mensaje}`, "_blank");
+}
+
+
+</script>
+
+
+</body>
+</html>
